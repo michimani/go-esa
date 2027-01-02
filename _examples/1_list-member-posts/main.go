@@ -40,7 +40,10 @@ func main() {
 	}
 
 	fmt.Println("Posts created by", screenName)
-	showPostList(posts)
+	if err := showPostList(posts); err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
 }
 
 // listPostsByMember returns posts created by {screenName} in {teamName}.
@@ -63,19 +66,21 @@ func listPostsByMember(ctx context.Context, client *gesa.Client, teamName, scree
 
 const dateFmt = time.RFC3339
 
-func showPostList(posts []models.Post) {
+func showPostList(posts []models.Post) error {
 	table := tablewriter.NewWriter(os.Stdout)
-	table.SetHeader([]string{"#", "Title", "URL", "Created At", "Updated At"})
+	table.Header([]string{"#", "Title", "URL", "Created At", "Updated At"})
 
 	for i, p := range posts {
-		table.Append([]string{
+		if err := table.Append([]string{
 			strconv.Itoa(i + 1),
 			p.Name,
 			p.URL,
 			p.CreatedAt.In(time.Local).Format(dateFmt),
 			p.UpdatedAt.In(time.Local).Format(dateFmt),
-		})
+		}); err != nil {
+			return err
+		}
 	}
 
-	table.Render()
+	return table.Render()
 }
