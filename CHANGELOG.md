@@ -24,6 +24,11 @@ This is the CHANGELOG in stable version.
 
 - release 🚀
 
+## [v1.2.4](https://github.com/michimani/go-esa/compare/v1.2.3...v1.2.4) - 2027-01-02
+
+- fix(deps): update module github.com/michimani/go-esa to v1.2.3 by @renovate[bot] in https://github.com/michimani/go-esa/pull/193
+- fix: migrate list-member-posts example to tablewriter v1 API by @michimani in https://github.com/michimani/go-esa/pull/195
+
 ## [v1.2.3](https://github.com/michimani/go-esa/compare/v1.2.2...v1.2.3) - 2026-12-28
 
 - chore(deps): update songmu/tagpr action to v1.21.2 by @renovate[bot] in https://github.com/michimani/go-esa/pull/185
